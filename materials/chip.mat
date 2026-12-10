@@ -1,0 +1,25 @@
+material {
+    name : Chip,
+    shadingModel : lit,
+    parameters : [
+        { name : baseColor, type : float4 },
+        { name : roughness, type : float }
+    ],
+    requires : [
+        uv0
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        // Edge spots: brighter dashes near the rim, classic clay-chip look.
+        vec2 centered = getUV0() - 0.5;
+        float angle = atan(centered.y, centered.x);
+        float rim = smoothstep(0.34, 0.5, length(centered));
+        float spots = step(0.72, fract(angle / 6.28318 * 8.0)) * rim;
+        vec3 color = mix(materialParams.baseColor.rgb, vec3(0.96), spots * 0.85);
+        material.baseColor = vec4(color, materialParams.baseColor.a);
+        material.roughness = materialParams.roughness;
+    }
+}

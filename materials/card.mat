@@ -1,0 +1,29 @@
+material {
+    name : Card,
+    shadingModel : lit,
+    parameters : [
+        { name : baseColor, type : float4 },
+        { name : backColor, type : float4 },
+        { name : faceUp, type : float },
+        { name : highlight, type : float },
+        { name : roughness, type : float }
+    ],
+    requires : [
+        uv0
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        vec4 face = materialParams.baseColor;
+        vec4 back = materialParams.backColor;
+        // Gold rim on winning cards: blend toward gold near the UV border.
+        vec2 edge = min(getUV0(), 1.0 - getUV0());
+        float border = step(min(edge.x, edge.y), 0.045) * materialParams.highlight;
+        vec4 color = mix(back, face, materialParams.faceUp);
+        color.rgb = mix(color.rgb, vec3(0.95, 0.72, 0.15), border * 0.85);
+        material.baseColor = color;
+        material.roughness = materialParams.roughness;
+    }
+}

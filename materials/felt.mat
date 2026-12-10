@@ -1,0 +1,23 @@
+material {
+    name : Felt,
+    shadingModel : lit,
+    parameters : [
+        { name : baseColor, type : float4 },
+        { name : roughness, type : float },
+        { name : fiberScale, type : float }
+    ],
+    requires : [
+        uv0
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        // Subtle woven-felt variation from UV hash; no texture asset needed.
+        vec2 uv = getUV0() * materialParams.fiberScale;
+        float weave = fract(sin(dot(floor(uv * 240.0), vec2(12.9898, 78.233))) * 43758.5453);
+        material.baseColor = vec4(materialParams.baseColor.rgb * (0.94 + weave * 0.10), materialParams.baseColor.a);
+        material.roughness = materialParams.roughness;
+    }
+}

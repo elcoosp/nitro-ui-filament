@@ -1,0 +1,21 @@
+material {
+    name : Rail,
+    shadingModel : lit,
+    parameters : [
+        { name : baseColor, type : float4 },
+        { name : roughness, type : float }
+    ],
+    requires : [
+        uv0
+    ]
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        material.baseColor = materialParams.baseColor;
+        material.roughness = materialParams.roughness;
+        material.clearCoat = 0.6;
+        material.clearCoatRoughness = 0.25;
+    }
+}

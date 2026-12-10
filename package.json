@@ -1,0 +1,82 @@
+{
+  "name": "nitro-ui-filament",
+  "version": "0.1.0",
+  "description": "High-performance Google Filament game scenes for NitroUI (Margelo): declarative table/card/chip scene graph, deterministic fixed-step animation engine, instanced draw lists, frame profiler with quality auto-degrade, native Swift/Kotlin/C++ Filament renderer plus a deterministic TypeScript fallback renderer.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./react": {
+      "types": "./src/react/FilamentView.tsx",
+      "default": "./src/react/FilamentView.tsx"
+    },
+    "./core": {
+      "types": "./src/core/index.ts",
+      "default": "./src/core/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "scripts": {
+    "test": "bun test tests/",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && bun test tests/"
+  },
+  "peerDependencies": {
+    "nitro-ui-renderer": ">=0.5.0",
+    "nitro-core": "*",
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "nitro-ui-renderer": {
+      "optional": true
+    },
+    "nitro-core": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "nitro-ui-renderer": "0.5.0",
+    "react": "19.3.0",
+    "typescript": "7.0.2"
+  },
+  "keywords": [
+    "nitro-ui",
+    "nitro-modules",
+    "filament",
+    "3d",
+    "poker",
+    "game-scene",
+    "animation"
+  ],
+  "dependencies": {
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+  },
+  "files": [
+    "src",
+    "ios",
+    "android",
+    "cpp",
+    "materials",
+    "nitrogen",
+    "scripts",
+    "tests",
+    "examples",
+    "third-party",
+    "nitro.json",
+    "Package.swift",
+    "README.md"
+  ]
+}
